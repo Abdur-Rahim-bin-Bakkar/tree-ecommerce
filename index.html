@@ -27,8 +27,8 @@
                     <ul tabindex="-1"
                         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                         <ul class="menu  px-1 text-black">
-                            <li><a>About</a></li>
-                            <li><a href="">Gallery</a></li>
+                            <li><a onclick="switchHome()">Home</a></li>
+                            <li><a >Gallery</a></li>
                             <li><a>Plant a Tree</a></li>
                         </ul>
                     </ul>
@@ -37,13 +37,13 @@
             </div>
             <div class="navbar-center hidden lg:flex">
                 <ul class="menu menu-horizontal px-1 text-white">
-                    <li><a>About</a></li>
-                    <li><a href="">Gallery</a></li>
+                    <li><a  onclick="switchHome()">Home</a></li>
+                    <li><a >Gallery</a></li>
                     <li><a>Plant a Tree</a></li>
                 </ul>
             </div>
             <div class="navbar-end">
-                <a class="btn bg-[#FACC15] text-[#15803D] font-bold">Plant a Tree</a>
+                <a onclick="switchSection()" class="btn bg-[#FACC15] text-[#15803D] font-bold">MY Card collection</a>
             </div>
         </div>
     </header>
@@ -60,35 +60,33 @@
             <a class="btn bg-[#FACC15] text-[#15803D] font-bold">Get Involved</a>
         </div>
     </section>
-
     <main class="bg-[#f0fdf4] py-14 px-7">
         <h1 class="text-center font-bold text-[30px]">Choose Your Trees</h1>
-
-        <section class="grid grid-cols-12 gap-3 ">
-            <div class="col-span-3  space-y-3 p-3">
-                <h2 class="font-bold">Categories</h2>
-                <button id="allbtn" onclick="enterTheWebsite()" class="btn w-full btn-success catatoribtn">All
+        <div id="CategoriesContainer" class=" p-3  bg-white my-2 rounded-md">
+            <h2 class="font-bold mx-auto text-center mb-2">Categories</h2>
+            <div id="collectionBtnContainer" class="space-x-3 flex flex-wrap justify-center space-y-3">
+                <button id="allbtn" onclick="enterTheWebsite()" class="btn  btn-success catatoribtn">All
                     Trees</button>
-                <div id="collectionBtnContainer" class="space-y-3">
-
-                </div>
-            </div>
-            <div id="cardContainer" class="col-span-6  grid md:grid-cols-2 gap-3">
-
 
             </div>
-            <div class="col-span-3 bg-white rounded-2xl h-full py-3 px-3 space-y-3              ">
-                <h2 class="font-bold">Your Cart</h2>
+        </div>
 
-               <div id="cardContainerInfo" class="space-y-3"></div>
-                <hr>
+        <div id="cardContainer" class="  grid md:grid-cols-3 gap-3">
 
-                <div class="flex justify-between">
-                    <h2 class="font-bold">Total</h2>
-                    <h2 class="font-bold">৳ <span id="total">00</span></h2>
-                </div>
+
+        </div>
+
+        <div id="myCardContainer" class="hidden bg-white rounded-2xl h-full py-3 px-3 space-y-3              ">
+            <h2 class="font-bold">Your Cart</h2>
+
+            <div id="cardContainerInfo" class="space-y-3"></div>
+            <hr>
+
+            <div class="flex justify-between">
+                <h2 class="font-bold">Total</h2>
+                <h2 class="font-bold">৳ <span id="total">00</span></h2>
             </div>
-        </section>
+        </div>
 
         <section class="py-25">
             <h1 class="my-4 text-2xl font-bold text-center ">About the Campaign</h1>
@@ -98,13 +96,15 @@
                     <img src="./assets/about.png" alt="" class="w-90  mx-auto">
                 </div>
                 <div class="space-y-10 flex-1">
-                    <p class="w-90 mx-auto">Green Earth is a global tree plantation initiative dedicated to fighting climate change. Since our start, we’ve planted over 500,000 trees worldwide. By joining our campaign, you help restore forests, create habitats for wildlife, and combat global warming.</p>
+                    <p class="w-90 mx-auto">Green Earth is a global tree plantation initiative dedicated to fighting
+                        climate change. Since our start, we’ve planted over 500,000 trees worldwide. By joining our
+                        campaign, you help restore forests, create habitats for wildlife, and combat global warming.</p>
                     <div class="mx-auto w-80">
                         <ul class="list-disc  ">
-                        <li>Restoration of natural habitats</li>
-                        <li>Improvement of air quality</li>
-                        <li>Support for local communities</li>
-                    </ul>
+                            <li>Restoration of natural habitats</li>
+                            <li>Improvement of air quality</li>
+                            <li>Support for local communities</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -116,7 +116,7 @@
     <!-- <button class="btn" onclick="my_modal_2.showModal()">open modal</button> -->
     <dialog id="my_modal_2" class="modal">
         <div id="modalContainContainer" class="modal-box">
-            
+
         </div>
         <form method="dialog" class="modal-backdrop">
             <button>close</button>

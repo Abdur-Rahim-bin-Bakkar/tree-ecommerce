@@ -1,4 +1,5 @@
 const cardContainer = document.getElementById("cardContainer")
+const myCardContainer = document.getElementById("myCardContainer")
 const lidding = document.getElementById("lidding")
 async function enterTheWebsite() {
     lidding.classList.remove('hidden')
@@ -14,11 +15,10 @@ async function enterTheWebsite() {
     const jsondata = await res.json()
     jsondata.categories.forEach(btn => {
         const btncer = document.createElement('button')
-        btncer.className = 'btn w-full btn-outline btn-success catatoribtn';
+        btncer.className = 'btn btn-outline btn-success catatoribtn';
         btncer.setAttribute('onclick', `clickedCatagoriBtn(${btn.id})`)
         btncer.setAttribute('id', `btnNo${btn.id}`)
         btncer.innerText = btn.category_name;
-        // console.log(btn.category_name)
         collectionBtnContainer.appendChild(btncer)
     });
     const cardfatch = await fetch('https://openapi.programming-hero.com/api/plants')
@@ -27,7 +27,7 @@ async function enterTheWebsite() {
         const cardElo = document.createElement("div");
         cardElo.innerHTML = `      
         <div class="card p-4 bg-white space-y-3 relative">
-                    <img  onclick="detailsfun(${cad.id})" class="w-full h-[350px] rounded-md cursor-pointer" src="${cad.image}" alt="" >
+                    <img  onclick="detailsfun(${cad.id})" class="w-full h-[350px] rounded-md cursor-pointer  object-cover" src="${cad.image}" alt="" >
                     <h1 class="font-semibold">${cad.name}</h1>
                     <p title="${cad.description}" class="text-[#1F2937] line-clamp-2">${cad.description}</p>
                     <div class="flex justify-between">
@@ -44,6 +44,7 @@ async function enterTheWebsite() {
 enterTheWebsite()
 const clickedCatagoriBtn = async (id) => {
     lidding.classList.remove('hidden')
+    switchHome()
     const btns = document.querySelectorAll(".catatoribtn");
     btns.forEach(btn => {
         btn.classList.add('btn-outline')
@@ -58,7 +59,7 @@ const clickedCatagoriBtn = async (id) => {
         // console.log(cad)
         const createCard = document.createElement('div')
         createCard.innerHTML = ` <div  class="card p-4 bg-white space-y-3 relative">
-                    <img onclick="detailsfun(${cad.id})" class="w-full h-[350px] rounded-md cursor-pointer" src="${cad.image}" alt="" >
+                    <img onclick="detailsfun(${cad.id})" class="w-full h-[350px] rounded-md cursor-pointer  object-cover" src="${cad.image}" alt="" >
                     <h1 class="font-semibold">${cad.name}</h1>
                     <p title="${cad.description}" class="text-[#1F2937] line-clamp-2">${cad.description}</p>
                     <div class="flex justify-between">
@@ -110,7 +111,7 @@ const addCardFun = async (id) => {
                         <h2  class="font-bold infonames" >${infoJson.plants.name}</h2>
                         <p><span id="price${id}" class="priceParProduct">${infoJson.plants.price}</span> X <span id="count${id}" class="count">  1</span></p>
                     </div>
-
+                    <img src="${infoJson.plants.image}" class="w-10" />
                     <p class="cursor-pointer" id="delete${id}">X</p>
                 </div>
     `
@@ -136,6 +137,15 @@ const addCardFun = async (id) => {
         deleteElo.remove()
          totalPriceFun()
     })
+}
+function switchSection(e){
+    cardContainer.classList.add('hidden')
+    myCardContainer.classList.remove('hidden')
+    e.target.classList.add('bg-white')
+}
+function switchHome(){
+    cardContainer.classList.remove('hidden')
+    myCardContainer.classList.add('hidden')
 }
 
 
